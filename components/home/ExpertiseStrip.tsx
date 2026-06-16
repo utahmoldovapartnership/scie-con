@@ -21,7 +21,7 @@ export function ExpertiseStrip() {
             {expertiseAreas.map((area) => (
               <li
                 key={area}
-                className="bg-white px-5 py-4 text-sm font-light text-accent-dark"
+                className="bg-accent/10 px-5 py-4 text-sm font-light text-accent-dark"
               >
                 {area}
               </li>
