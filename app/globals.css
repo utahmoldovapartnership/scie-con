@@ -2,25 +2,88 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #32373b;
+  --accent: #62a8ac;
+  --accent-dark: #32373b;
+  --rule: rgba(50, 55, 59, 0.14);
+  --rule-strong: rgba(50, 55, 59, 0.35);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-rule: var(--rule);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer utilities {
+  .text-display {
+    @apply text-4xl font-light tracking-tight sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1];
+  }
+
+  .text-h1 {
+    @apply text-3xl font-light tracking-tight sm:text-4xl;
+  }
+
+  .text-h2 {
+    @apply text-2xl font-normal tracking-tight sm:text-[1.75rem];
+  }
+
+  .text-h3 {
+    @apply text-xl font-medium sm:text-2xl;
+  }
+
+  .text-h4 {
+    @apply text-base font-medium uppercase tracking-widest;
+  }
+
+  .text-body-lg {
+    @apply text-lg font-light leading-relaxed;
+  }
+
+  .text-body {
+    @apply text-base font-light leading-relaxed;
+  }
+
+  .text-caption {
+    @apply text-[0.6875rem] font-medium uppercase tracking-[0.2em];
+  }
+
+  .hairline {
+    border-color: var(--rule);
+  }
+
+  .hairline-strong {
+    border-color: var(--rule-strong);
+  }
+
+  .rule-accent {
+    @apply h-px w-12 bg-accent;
+  }
+
+  .frame {
+    @apply border border-rule;
+  }
+
+  .input-line {
+    @apply w-full border-0 border-b border-rule bg-transparent px-0 py-3 text-base font-light leading-relaxed outline-none transition-colors placeholder:text-foreground/40 focus:border-accent;
+  }
 }
